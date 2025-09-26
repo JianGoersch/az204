@@ -1,0 +1,23 @@
+#Login no azure
+az login
+
+#build local
+docker build -t site-html .
+
+#login no acr
+az acr login --name containeracraula
+
+#tag naimagem local
+docker tag site-html containeracraula.azurecr.io/site-html:v2
+
+#push para o acr
+docker push containeracraula.azurecr.io/site-html
+
+#pull para maquina local
+docker pull containeracraula.azurecr.io/site-html:v2
+
+#rodar image from acr
+docker run -d -p 8880:80 containeracraula.azurecr.io/site-html:v2
+
+
+https://$webappcontainerjian:4q4zPBM4xHj1mSfnd09vPQrYwCR1mcsde7DZqy6LaeWw3AtG40wATY8CxXJm@webappcontainerjian-hyhtaeajdrg5ajf3.scm.brazilsouth-01.azurewebsites.net/api/registry/webhook

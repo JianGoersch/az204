@@ -1,0 +1,46 @@
+#Login no azure
+az login
+
+#Variaveis
+rg=rg-containers
+local=eastus
+acr=acrcontainersappsjian
+
+#Criar grupo de recursos
+az group create -n $rg -l $local
+
+#Checar se o nome do acr já está em uso
+az acr check-name -n $acr
+
+#criar acr
+az acr create -n $acr -g $rg --sku Basic
+
+#mostrar endpoint
+az acr show-endpoints -n $acr
+
+#habilite a conta de usuario admin para o acr
+az acr update -n $acr --admin-enabled true
+
+# Listar os acrs 
+az acr list -o table
+
+#Detalhes
+az acr show -n $acr
+
+
+#Enviar Imagens ao ACR POR CLI 
+#Variaveis
+img=site-html
+
+#Build do dockerfile
+docker build -t $img . 
+
+#login no acr
+az acr login --name $acr
+
+
+#taguear localmente
+docker tag site-html acrcontainersappsjian.azurecr.io/site-html:latest
+
+#push para o acr
+docker push $acr.azurecr.io/$img
